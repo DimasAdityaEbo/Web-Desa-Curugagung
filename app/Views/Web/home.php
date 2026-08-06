@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda - Desa</title>
+    <!-- Tailwind (CDN fallback jika belum diinstal via npm) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Include Navbar (pass settings) -->
+    <?= view('Layout/Navbar', ['settings' => $settings ?? []]) ?>
+
+    <!-- Hero -->
+    <?= view('Layout/Hero', ['settings' => $settings ?? []]) ?>
+
+    <!-- Profil Desa (reused layout) -->
+    <?= view('Layout/Profil', ['profil' => $profil ?? [], 'settings' => $settings ?? [], 'statistik' => $statistik ?? []]) ?>
+
+    <!-- Struktur Pemerintahan (Layout) -->
+    <?= view('Layout/Struktur', ['settings' => $settings ?? [], 'aparatur' => $aparatur ?? []]) ?>
+
+    <!-- Potensi Desa -->
+    <?= view('Layout/Potensidesa', ['settings' => $settings ?? [], 'potensi' => $potensi ?? []]) ?>
+
+    <!-- UMKM Desa -->
+    <?= view('Layout/UMKM', ['settings' => $settings ?? [], 'umkm' => $umkm ?? []]) ?>
+
+    <!-- Berita Desa -->
+    <?= view('Layout/Berita', ['settings' => $settings ?? [], 'berita' => $berita ?? []]) ?>
+</body>
+</html>
