@@ -9,6 +9,12 @@ use App\Models\StatistikModel;
 use App\Models\AparaturModel;
 use App\Models\PotensiModel;
 use App\Models\UmkmModel;
+use App\Models\GaleriModel;
+use App\Models\WisataModel;
+use App\Models\DokumenModel;
+use App\Models\PengumumanModel;
+use App\Models\AgendaModel;
+use App\Models\ContactModel;
 use App\Models\BeritaModel;
 
 class Home extends BaseController
@@ -42,6 +48,34 @@ class Home extends BaseController
         $umkmModel = new UmkmModel();
         $umkm = $umkmModel->orderBy('id', 'DESC')->findAll(6);
 
+        // Ambil wisata desa untuk ditampilkan di halaman beranda
+        $wisataModel = new WisataModel();
+        $wisata = $wisataModel->orderBy('id', 'DESC')->findAll(4);
+
+        // Ambil galeri untuk ditampilkan di halaman beranda
+        $galeriModel = new GaleriModel();
+        $galeri = $galeriModel->orderBy('id', 'DESC')->findAll(8);
+
+        // Ambil dokumen publik untuk ditampilkan di halaman beranda
+        $dokumenModel = new DokumenModel();
+        $dokumenBuilder = $dokumenModel->builder();
+        $dokumenBuilder->select('dokumen_publik.*, kategori.nama_kategori as kategori_nama');
+        $dokumenBuilder->join('kategori', 'kategori.id = dokumen_publik.kategori_id', 'left');
+        $dokumenBuilder->orderBy('dokumen_publik.created_at', 'DESC');
+        $dokumen = $dokumenBuilder->limit(6)->get()->getResultArray();
+
+        // Ambil pengumuman aktif untuk ditampilkan di halaman beranda
+        $pengumumanModel = new PengumumanModel();
+        $pengumuman = $pengumumanModel->where('is_active', 1)->orderBy('created_at', 'DESC')->findAll(3);
+
+        // Ambil agenda untuk ditampilkan di halaman beranda
+        $agendaModel = new AgendaModel();
+        $agenda = $agendaModel->orderBy('tgl_mulai', 'ASC')->findAll(6);
+
+        // Ambil data kontak desa untuk ditampilkan di halaman beranda
+        $contactModel = new ContactModel();
+        $contact = $contactModel->orderBy('id', 'DESC')->first();
+
         // Ambil berita terbaru yang telah dipublikasikan untuk ditampilkan di halaman beranda
         $beritaModel = new BeritaModel();
         $builder = $beritaModel->builder();
@@ -60,6 +94,12 @@ class Home extends BaseController
             'aparatur' => $aparatur,
             'potensi' => $potensi,
             'umkm' => $umkm,
+            'wisata' => $wisata,
+            'galeri' => $galeri,
+            'dokumen' => $dokumen,
+            'pengumuman' => $pengumuman,
+            'agenda' => $agenda,
+            'contact' => $contact,
             'berita' => $berita,
         ]);
     }

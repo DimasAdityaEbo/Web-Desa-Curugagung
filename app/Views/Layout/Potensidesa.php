@@ -22,7 +22,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3e
         <?php else: ?>
             <div class="flex flex-wrap justify-center gap-8">
                 <?php foreach ($potensiItems as $item): ?>
-                    <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group border-b-4 border-green-600 flex flex-col">
+                    <a href="<?= base_url('potensi/' . ($item['id'] ?? '')) ?>" class="block w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group border-b-4 border-green-600 flex flex-col no-underline">
                         <div class="h-56 overflow-hidden relative">
                             <img src="<?= esc($item['foto'] ? base_url('uploads/potensi/' . $item['foto']) : $placeholderImage) ?>" alt="<?= esc($item['kategori'] ?? 'Potensi Desa') ?>" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -39,7 +39,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3e
                                 <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </span>
                         </div>
-                    </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>

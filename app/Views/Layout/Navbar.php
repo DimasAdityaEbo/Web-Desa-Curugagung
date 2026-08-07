@@ -19,15 +19,14 @@
                 <a href="#profil" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Profil</a>
                 <a href="#pemerintahan" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Pemerintahan</a>
                 <a href="#potensi" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Potensi Desa</a>
+                <a href="#wisata" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Wisata</a>
                 <a href="#umkm" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">UMKM</a>
                 <a href="#berita" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Berita</a>
-                <a href="#wisata" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Wisata</a>
                 <a href="#galeri" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Galeri</a>
                 <a href="#dokumen" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Dokumen</a>
                 <a href="#pengumuman" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Pengumuman</a>
                 <a href="#agenda" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Agenda</a>
-                <!-- Tombol Kontak Bergaya Call-to-Action -->
-                <a href="<?= base_url('kontak') ?>" class="nav-cta bg-blue-800 text-white hover:bg-blue-900 px-4 py-2 rounded-md text-sm font-semibold shadow-sm transition-colors duration-200 ml-2">Kontak</a>
+                <a href="#kontak" class="nav-link text-white hover:text-green-300 hover:bg-transparent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Kontak</a>
             </div>
 
             <!-- Tombol Hamburger Menu (Mobile & Tablet) -->
@@ -46,18 +45,18 @@
     <!-- Menu Dropdown Mobile -->
     <div class="xl:hidden hidden border-t border-gray-100 bg-white shadow-lg absolute w-full" id="mobile-menu">
         <div class="px-4 pt-2 pb-6 space-y-1 max-h-[70vh] overflow-y-auto">
-            <a href="#" class="bg-blue-50 text-blue-900 block px-3 py-2 rounded-md text-base font-semibold">Beranda</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Profil</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Pemerintahan</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Berita</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Potensi Desa</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">UMKM</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Wisata</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Galeri</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Dokumen</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Pengumuman</a>
-            <a href="#" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Agenda</a>
-            <a href="#" class="bg-blue-800 text-white hover:bg-blue-900 block px-3 py-2 mt-4 rounded-md text-base font-semibold text-center">Kontak</a>
+            <a href="<?= base_url('home') ?>" class="bg-blue-50 text-blue-900 block px-3 py-2 rounded-md text-base font-semibold">Beranda</a>
+            <a href="#profil" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Profil</a>
+            <a href="#pemerintahan" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Pemerintahan</a>
+            <a href="#berita" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Berita</a>
+            <a href="#potensi" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Potensi Desa</a>
+            <a href="#umkm" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">UMKM</a>
+            <a href="#wisata" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Wisata</a>
+            <a href="#galeri" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Galeri</a>
+            <a href="#dokumen" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Dokumen</a>
+            <a href="#pengumuman" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Pengumuman</a>
+            <a href="#agenda" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Agenda</a>
+            <a href="#kontak" class="text-gray-700 hover:text-green-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium">Kontak</a>
         </div>
     </div>
 </nav>

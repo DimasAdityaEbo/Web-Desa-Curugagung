@@ -25,10 +25,31 @@
     <!-- Potensi Desa -->
     <?= view('Layout/Potensidesa', ['settings' => $settings ?? [], 'potensi' => $potensi ?? []]) ?>
 
+    <!-- Wisata Desa -->
+    <?= view('Layout/Wisata', ['settings' => $settings ?? [], 'wisata' => $wisata ?? []]) ?>
+
     <!-- UMKM Desa -->
     <?= view('Layout/UMKM', ['settings' => $settings ?? [], 'umkm' => $umkm ?? []]) ?>
 
-    <!-- Berita Desa -->
+     <!-- Berita Desa -->
     <?= view('Layout/Berita', ['settings' => $settings ?? [], 'berita' => $berita ?? []]) ?>
+
+    <!-- Galeri Desa -->
+    <?= view('Layout/Galeri', ['settings' => $settings ?? [], 'galeri' => $galeri ?? []]) ?>
+
+    <!-- Dokumen Desa -->
+    <?= view('Layout/Dokumen', ['settings' => $settings ?? [], 'dokumen' => $dokumen ?? []]) ?>
+
+    <!-- Pengumuman Desa -->
+    <?= view('Layout/Pengumuman', ['settings' => $settings ?? [], 'pengumuman' => $pengumuman ?? []]) ?>
+
+    <!-- Agenda Desa -->
+    <?= view('Layout/Agenda', ['settings' => $settings ?? [], 'agenda' => $agenda ?? []]) ?>
+
+    <!-- Kontak Desa -->
+    <?= view('Layout/Kontak', ['settings' => $settings ?? [], 'contact' => $contact ?? []]) ?>
+
+    <!-- Footer Desa -->
+    <?= view('Layout/Footer', ['settings' => $settings ?? [], 'contact' => $contact ?? []]) ?>
 </body>
 </html>

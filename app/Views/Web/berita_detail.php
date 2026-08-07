@@ -9,8 +9,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <?= view('Layout/Navbar', ['settings' => $settings ?? []]) ?>
-
     <?= view('Layout/Detailberita', ['berita' => $berita ?? []]) ?>
 
 </body>

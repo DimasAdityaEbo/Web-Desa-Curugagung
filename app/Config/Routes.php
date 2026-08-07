@@ -13,6 +13,12 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('', ['namespace' => 'App\Controllers\Web'], function($routes) {
     $routes->get('/', 'Home::index');
     $routes->get('home', 'Home::index');
+    $routes->get('pengumuman', 'Pengumuman::index');
+    $routes->get('pengumuman/(:num)', 'Pengumuman::detail/$1');
+    $routes->get('agenda', 'Agenda::index');
+    $routes->get('umkm', 'Umkm::index');
+    $routes->get('potensi', 'Potensi::index');
+    $routes->get('potensi/(:num)', 'Potensi::detail/$1');
     $routes->get('berita/(:any)', 'Berita::detail/$1');
 });
 

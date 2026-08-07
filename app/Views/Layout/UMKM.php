@@ -79,7 +79,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q
         <?php endif; ?>
 
         <div class="text-center mt-12">
-            <a href="#" class="inline-block bg-white text-blue-800 border-2 border-blue-800 hover:bg-blue-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300">
+            <a href="<?= esc(base_url('umkm')) ?>" class="inline-block bg-white text-blue-800 border-2 border-blue-800 hover:bg-blue-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300">
                 Lihat Semua UMKM
             </a>
         </div>
