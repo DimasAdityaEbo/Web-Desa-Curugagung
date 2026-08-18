@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Beranda - Desa</title>
+    <link rel="icon" type="image/jpeg" href="<?= base_url('logo-desa.jpg') ?>">
     <!-- Tailwind (CDN fallback jika belum diinstal via npm) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,7 +21,7 @@
     <?= view('Layout/Profil', ['profil' => $profil ?? [], 'settings' => $settings ?? [], 'statistik' => $statistik ?? []]) ?>
 
     <!-- Struktur Pemerintahan (Layout) -->
-    <?= view('Layout/Struktur', ['settings' => $settings ?? [], 'aparatur' => $aparatur ?? []]) ?>
+    <?= view('Layout/Struktur', ['settings' => $settings ?? [], 'aparatur' => $aparatur ?? [], 'periode' => $periode ?? null, 'periode_list' => $periode_list ?? []]) ?>
 
     <!-- Potensi Desa -->
     <?= view('Layout/Potensidesa', ['settings' => $settings ?? [], 'potensi' => $potensi ?? []]) ?>

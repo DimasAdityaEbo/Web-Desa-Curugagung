@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? 'Admin CMS Desa' ?></title>
+    <link rel="icon" type="image/jpeg" href="<?= base_url('logo-desa.jpg') ?>">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
@@ -23,7 +24,7 @@
         <aside :class="sidebarOpen ? 'w-64' : 'w-0 -translate-x-full'" class="bg-gray-900 text-white transition-all duration-300 flex flex-col h-screen fixed md:relative z-40">
             <!-- Logo -->
             <div class="flex items-center justify-center h-16 bg-gray-950 border-b border-gray-800 px-4">
-                <span class="text-xl font-bold tracking-wider truncate">CMS DESA</span>
+                <span class="text-xl font-bold tracking-wider truncate">DESA CURUGAGUNG</span>
             </div>
 
             <!-- Menu Navigation -->

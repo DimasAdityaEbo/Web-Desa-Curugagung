@@ -90,8 +90,17 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">Grafik Pengunjung (Top Berita berdasarkan views)</h2>
-            <canvas id="visitorsChart" height="140"></canvas>
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Grafik Pengunjung Berita</h2>
+            <?php if (empty($topBerita)): ?>
+                <div class="flex items-center justify-center h-40 text-center text-gray-500 border border-dashed border-gray-300 rounded-xl">
+                    <div>
+                        <i class="fas fa-chart-bar text-3xl mb-3 text-gray-300"></i>
+                        <p>Belum ada data pengunjung berita.</p>
+                    </div>
+                </div>
+            <?php else: ?>
+                <canvas id="visitorsChart" height="140"></canvas>
+            <?php endif; ?>
         </div>
 
         <div class="bg-white rounded-xl shadow-sm p-6">
@@ -119,26 +128,59 @@
     <!-- include Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const ctx = document.getElementById('visitorsChart').getContext('2d');
-        const labels = <?= json_encode(array_map(fn($b) => mb_strimwidth($b['judul'], 0, 30, '...'), $topBerita)) ?>;
-        const data = <?= json_encode(array_map(fn($b) => (int) ($b['views'] ?? 0), $topBerita)) ?>;
+        <?php if (!empty($topBerita)): ?>
+            const chartLabels = <?= json_encode(array_map(function ($b) {
+                $title = trim((string) ($b['judul'] ?? ''));
+                return mb_strlen($title, 'UTF-8') > 30 ? mb_substr($title, 0, 30, 'UTF-8') . '...' : $title;
+            }, $topBerita)) ?>;
+            const chartData = <?= json_encode(array_map(function ($b) {
+                return (int) ($b['views'] ?? 0);
+            }, $topBerita)) ?>;
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Views',
-                    data: data,
-                    backgroundColor: 'rgba(59,130,246,0.8)'
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true } }
-            }
-        });
+            const ctx = document.getElementById('visitorsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Pengunjung',
+                        data: chartData,
+                        backgroundColor: 'rgba(59,130,246,0.8)',
+                        borderRadius: 6,
+                        maxBarThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Pengunjung: ' + new Intl.NumberFormat('id-ID').format(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return new Intl.NumberFormat('id-ID').format(value);
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                autoSkip: false
+                            }
+                        }
+                    }
+                }
+            });
+        <?php endif; ?>
     </script>
 
 <?= $this->endSection() ?>

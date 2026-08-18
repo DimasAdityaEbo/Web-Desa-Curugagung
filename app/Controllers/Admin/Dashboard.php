@@ -26,16 +26,16 @@ class Dashboard extends BaseController
         $totalGaleri = $galeriModel->countAllResults();
         $totalDokumen = $dokumenModel->countAllResults();
 
-        // Total pengunjung - gunakan akumulasi views dari berita sebagai proxy
+        // Total pengunjung - gunakan akumulasi views dari berita yang dipublikasikan
         $builder = $beritaModel->builder();
-        $row = $builder->selectSum('views')->get()->getRowArray();
-        $totalPengunjung = $row['views'] ?? 0;
+        $row = $builder->where('status', 'publish')->selectSum('views')->get()->getRowArray();
+        $totalPengunjung = (int) ($row['views'] ?? 0);
 
-        // Data untuk grafik: ambil top 7 berita berdasarkan views
-        $topBerita = $beritaModel->orderBy('views', 'DESC')->limit(7)->findAll();
+        // Data untuk grafik: ambil top 7 berita yang dipublikasikan berdasarkan jumlah views yang nyata
+        $topBerita = $beritaModel->where('status', 'publish')->where('views >', 0)->orderBy('views', 'DESC')->limit(7)->findAll();
 
         // Berita terbaru
-        $latestBerita = $beritaModel->orderBy('created_at', 'DESC')->limit(5)->findAll();
+        $latestBerita = $beritaModel->where('status', 'publish')->orderBy('created_at', 'DESC')->limit(5)->findAll();
 
         $data = [
             'title' => 'Dashboard Utama | Admin CMS',

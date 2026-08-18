@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Admin Desa Curugagung</title>
+    <link rel="icon" type="image/jpeg" href="<?= base_url('logo-desa.jpg') ?>">
     <!-- Untuk sementara kita pakai CDN Tailwind agar langsung terlihat rapi -->
     <!-- Nanti saat production, kita hubungkan dengan file build NPM -->
     <script src="https://cdn.tailwindcss.com"></script>

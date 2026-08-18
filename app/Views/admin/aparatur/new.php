@@ -21,11 +21,16 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Urutan Tampil</label>
                     <input type="number" name="urutan" value="99" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
                     <p class="text-xs text-gray-500 mt-1">Angka kecil tampil lebih dulu (Kepala Desa disarankan angka 1).</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Periode</label>
+                    <input type="text" name="periode" value="Periode Saat Ini" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Contoh: 2021-2026">
+                    <p class="text-xs text-gray-500 mt-1">Gunakan label periode seperti 2021-2026.</p>
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Foto (Opsional)</label>

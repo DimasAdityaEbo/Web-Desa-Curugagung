@@ -22,10 +22,14 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Urutan Tampil</label>
                     <input type="number" name="urutan" value="<?= esc($aparatur['urutan']) ?>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Periode</label>
+                    <input type="text" name="periode" value="<?= esc($aparatur['periode'] ?? 'Periode Saat Ini') ?>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Contoh: 2021-2026">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Ganti Foto (Biarkan kosong jika tidak diganti)</label>

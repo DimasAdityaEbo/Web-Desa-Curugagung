@@ -59,6 +59,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
     
     // Statistik Penduduk
     $routes->get('statistik', 'Statistik::index');
+    $routes->post('statistik/update', 'Statistik::update');
     
     // Profil Admin (akun sendiri)
     $routes->get('account', 'Account::index');
@@ -77,4 +78,6 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
     $routes->presenter('galeri');
     $routes->presenter('dokumen');
     $routes->presenter('users');
+
+    $routes->get('wisata/(:num)', 'Wisata::detail/$1');
 });

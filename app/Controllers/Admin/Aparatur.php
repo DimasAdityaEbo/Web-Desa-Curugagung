@@ -19,8 +19,8 @@ class Aparatur extends BaseController
     {
         $data = [
             'title'    => 'Manajemen Perangkat Desa',
-            // Urutkan berdasarkan kolom urutan agar Kades bisa tampil paling atas
-            'aparatur' => $this->aparaturModel->orderBy('urutan', 'ASC')->findAll()
+            // Urutkan berdasarkan periode agar pengelompokan periode lebih jelas, lalu urutan tampil
+            'aparatur' => $this->aparaturModel->orderBy('periode', 'DESC')->orderBy('urutan', 'ASC')->findAll()
         ];
         return view('admin/aparatur/index', $data);
     }
@@ -52,6 +52,7 @@ class Aparatur extends BaseController
             'sambutan' => $this->request->getPost('sambutan'), // Hanya relevan jika dicentang sebagai Kades
             'is_kades' => $this->request->getPost('is_kades') ? 1 : 0,
             'urutan'   => $this->request->getPost('urutan') ?: 99,
+            'periode'  => trim((string) $this->request->getPost('periode')) ?: 'Periode Saat Ini',
         ]);
 
         return redirect()->to('/admin/aparatur')->with('success', 'Data perangkat desa berhasil ditambahkan.');
@@ -95,6 +96,7 @@ class Aparatur extends BaseController
             'sambutan' => $this->request->getPost('sambutan'),
             'is_kades' => $this->request->getPost('is_kades') ? 1 : 0,
             'urutan'   => $this->request->getPost('urutan') ?: 99,
+            'periode'  => trim((string) $this->request->getPost('periode')) ?: 'Periode Saat Ini',
         ]);
 
         return redirect()->to('/admin/aparatur')->with('success', 'Data perangkat desa berhasil diperbarui.');

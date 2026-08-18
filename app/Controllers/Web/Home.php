@@ -33,12 +33,40 @@ class Home extends BaseController
         $statistikModel = new StatistikModel();
         $statistik = $statistikModel->orderBy('id', 'ASC')->findAll();
 
-        // Kepala desa: dari tabel aparatur_desa, is_kades = 1
+        // Kepala desa dan struktur pemerintahan dapat dibatasi berdasarkan periode yang dipilih
         $aparaturModel = new AparaturModel();
-        $kades = $aparaturModel->where('is_kades', 1)->orderBy('urutan', 'ASC')->first();
+        $db = db_connect();
+        $periodeFields = $db->getFieldNames('aparatur_desa');
+        $hasPeriode = in_array('periode', $periodeFields, true);
 
-        // Ambil seluruh aparatur untuk menampilkan struktur pemerintahan
-        $aparatur = $aparaturModel->orderBy('urutan', 'ASC')->findAll();
+        $selectedPeriode = trim((string) $this->request->getGet('periode'));
+        $periodeList = [];
+
+        if ($hasPeriode) {
+            $periodeRows = $aparaturModel->select('periode')->distinct()->where('periode !=', '')->where('periode IS NOT NULL')->orderBy('periode', 'DESC')->findAll();
+            foreach ($periodeRows as $row) {
+                $label = trim((string) ($row['periode'] ?? ''));
+                if ($label !== '') {
+                    $periodeList[] = $label;
+                }
+            }
+
+            if ($selectedPeriode === '' && !empty($periodeList)) {
+                $selectedPeriode = $periodeList[0];
+            }
+
+            if ($selectedPeriode !== '') {
+                $kades = $aparaturModel->where('is_kades', 1)->where('periode', $selectedPeriode)->orderBy('urutan', 'ASC')->first();
+                $aparatur = $aparaturModel->where('periode', $selectedPeriode)->orderBy('urutan', 'ASC')->findAll();
+            } else {
+                $kades = $aparaturModel->where('is_kades', 1)->orderBy('urutan', 'ASC')->first();
+                $aparatur = $aparaturModel->orderBy('urutan', 'ASC')->findAll();
+            }
+        } else {
+            $selectedPeriode = null;
+            $kades = $aparaturModel->where('is_kades', 1)->orderBy('urutan', 'ASC')->first();
+            $aparatur = $aparaturModel->orderBy('urutan', 'ASC')->findAll();
+        }
 
         // Ambil potensi desa untuk ditampilkan di halaman beranda
         $potensiModel = new PotensiModel();
@@ -92,6 +120,8 @@ class Home extends BaseController
             'statistik' => $statistik,
             'kades' => $kades,
             'aparatur' => $aparatur,
+            'periode' => $selectedPeriode,
+            'periode_list' => $periodeList,
             'potensi' => $potensi,
             'umkm' => $umkm,
             'wisata' => $wisata,

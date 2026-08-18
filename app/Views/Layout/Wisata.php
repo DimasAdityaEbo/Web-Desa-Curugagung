@@ -57,7 +57,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3
                                         Lihat Lokasi
                                     </a>
                                 <?php endif; ?>
-                                <a href="#wisata" class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 bg-white text-blue-900 font-semibold rounded-full border border-blue-200 hover:bg-blue-50 transition-colors">
+                                <a href="<?= base_url('wisata/' . $item['id']) ?>" class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 bg-white text-blue-900 font-semibold rounded-full border border-blue-200 hover:bg-blue-50 transition-colors">
                                     Detail Wisata
                                 </a>
                             </div>

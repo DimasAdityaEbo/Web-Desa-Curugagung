@@ -24,6 +24,24 @@ class Wisata extends BaseController
         return view('admin/wisata/index', $data);
     }
 
+    public function detail($id = null)
+    {
+        $wisata = $this->wisataModel->find($id);
+
+        // Jika data tidak ditemukan, lemparkan error 404
+        if (!$wisata) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound("Destinasi wisata tidak ditemukan.");
+        }
+
+        $data = [
+            'title'  => $wisata['nama_wisata'] . ' - Wisata Desa',
+            'item'   => $wisata,
+            'placeholderImage' => 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop'
+        ];
+
+        return view('web/detail_wisata', $data);
+    }
+
     public function new()
     {
         $data = ['title' => 'Tambah Destinasi Wisata'];

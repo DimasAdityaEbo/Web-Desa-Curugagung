@@ -19,6 +19,7 @@
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Foto</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama & Jabatan</th>
+                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
                     <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Urutan Tampil</th>
                     <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
                 </tr>
@@ -43,6 +44,9 @@
                         <div class="text-sm text-gray-500"><?= esc($row['jabatan']) ?></div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">
+                        <?= esc($row['periode'] ?? 'Periode Saat Ini') ?>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">
                         <?= esc($row['urutan']) ?>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -56,7 +60,7 @@
                 </tr>
                 <?php endforeach; ?>
                 <?php if(empty($aparatur)): ?>
-                <tr><td colspan="4" class="px-6 py-8 text-center text-gray-500">Belum ada data perangkat desa.</td></tr>
+                <tr><td colspan="5" class="px-6 py-8 text-center text-gray-500">Belum ada data perangkat desa.</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

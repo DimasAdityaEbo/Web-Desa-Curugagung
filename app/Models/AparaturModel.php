@@ -10,5 +10,5 @@ class AparaturModel extends Model
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $allowedFields    = ['nama', 'jabatan', 'foto', 'sambutan', 'is_kades', 'urutan'];
+    protected $allowedFields    = ['nama', 'jabatan', 'foto', 'sambutan', 'is_kades', 'urutan', 'periode'];
 }

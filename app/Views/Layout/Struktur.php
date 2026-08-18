@@ -12,7 +12,34 @@
             <div class="w-24 h-1 bg-green-500 mx-auto mt-5 rounded-full"></div>
         </div>
 
-        <?php $aparatur = $aparatur ?? []; ?>
+        <?php
+            $aparatur = $aparatur ?? [];
+            $periodeList = $periode_list ?? [];
+            $selectedPeriode = $periode ?? null;
+
+            if (!empty($periodeList) && ($selectedPeriode === null || !in_array($selectedPeriode, $periodeList, true))) {
+                $selectedPeriode = $periodeList[0];
+            }
+
+            if (!empty($selectedPeriode)) {
+                $aparatur = array_values(array_filter($aparatur, function ($item) use ($selectedPeriode) {
+                    return (string) ($item['periode'] ?? '') === (string) $selectedPeriode;
+                }));
+            }
+        ?>
+
+        <?php if (!empty($periodeList)): ?>
+            <div class="flex justify-center mb-8">
+                <div class="w-full max-w-md">
+                    <label for="periode-aparatur" class="block text-sm font-semibold text-gray-700 mb-2 text-center">Pilih Periode</label>
+                    <select id="periode-aparatur" onchange="window.location.href = '<?= current_url() ?>?periode=' + encodeURIComponent(this.value)" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-700">
+                        <?php foreach ($periodeList as $periodeItem): ?>
+                            <option value="<?= esc($periodeItem) ?>" <?= $selectedPeriode === $periodeItem ? 'selected' : '' ?>><?= esc($periodeItem) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <?php if (empty($aparatur)): ?>
             <!-- Fallback: tampilkan konten statis jika database kosong -->
