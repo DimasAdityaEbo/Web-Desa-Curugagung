@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $wisataItems = $wisata ?? [];
 $placeholderImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop';
 ?>
@@ -21,7 +21,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3
         <?php else: ?>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <?php foreach ($wisataItems as $index => $item): ?>
-                    <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100 group">
+                    <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100 group flex flex-col">
                         <div class="relative overflow-hidden h-72">
                             <img
                                 src="<?= esc($item['foto'] ? base_url('uploads/wisata/' . $item['foto']) : $placeholderImage) ?>"
@@ -34,7 +34,7 @@ $placeholderImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3
                             </div>
                         </div>
 
-                        <div class="p-8 flex flex-col h-full">
+                        <div class="p-8 flex flex-col flex-1">
                             <p class="text-gray-600 leading-relaxed mb-6">
                                 <?= esc(mb_strimwidth($item['deskripsi'] ?? 'Deskripsi belum tersedia', 0, 200, '...')) ?>
                             </p>
@@ -66,5 +66,12 @@ $placeholderImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+
+        <div class="text-center mt-12">
+            <a href="<?= esc(base_url('wisata')) ?>" class="inline-block bg-white text-blue-800 border-2 border-blue-800 hover:bg-blue-800 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300">
+                Lihat Semua Wisata
+            </a>
+        </div>
+
     </div>
 </section>

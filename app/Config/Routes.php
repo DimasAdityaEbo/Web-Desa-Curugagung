@@ -20,6 +20,8 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], function($routes) {
     $routes->get('potensi', 'Potensi::index');
     $routes->get('potensi/(:num)', 'Potensi::detail/$1');
     $routes->get('berita/(:any)', 'Berita::detail/$1');
+    $routes->get('wisata', 'Wisata::index');
+    $routes->get('wisata/(:num)', 'Wisata::detail/$1');
 });
 
 
