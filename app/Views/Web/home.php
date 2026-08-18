@@ -1,26 +1,30 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Beranda - Desa</title>
+    <title><?= esc($settings['nama_desa'] ?? 'Desa Curugagung') ?> - Website Resmi Pemerintah Desa</title>
+    <meta name="description" content="<?= esc($settings['motto_desa'] ?? 'Website resmi Pemerintah Desa Curugagung. Pusat informasi, layanan publik, berita, potensi, wisata, dan UMKM desa.') ?>">
     <link rel="icon" type="image/jpeg" href="<?= base_url('logo-desa.jpg') ?>">
-    <!-- Tailwind (CDN fallback jika belum diinstal via npm) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="bg-slate-50 text-slate-800 selection:bg-teal-500 selection:text-white">
 
-    <!-- Include Navbar (pass settings) -->
+    <!-- Include Navbar -->
     <?= view('Layout/Navbar', ['settings' => $settings ?? []]) ?>
 
     <!-- Hero -->
     <?= view('Layout/Hero', ['settings' => $settings ?? []]) ?>
 
-    <!-- Profil Desa (reused layout) -->
-    <?= view('Layout/Profil', ['profil' => $profil ?? [], 'settings' => $settings ?? [], 'statistik' => $statistik ?? []]) ?>
+    <!-- Profil Desa -->
+    <?= view('Layout/Profil', ['profil' => $profil ?? [], 'settings' => $settings ?? [], 'statistik' => $statistik ?? [], 'kades' => $kades ?? []]) ?>
 
-    <!-- Struktur Pemerintahan (Layout) -->
+    <!-- Struktur Pemerintahan -->
     <?= view('Layout/Struktur', ['settings' => $settings ?? [], 'aparatur' => $aparatur ?? [], 'periode' => $periode ?? null, 'periode_list' => $periode_list ?? []]) ?>
 
     <!-- Potensi Desa -->
