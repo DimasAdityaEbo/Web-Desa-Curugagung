@@ -17,6 +17,18 @@
             $periodeList = $periode_list ?? [];
             $selectedPeriode = $periode ?? null;
 
+            $defaultAparaturFoto = base_url('assets/images/default-struktur.png');
+            $aparaturFotoUrl = static function (?string $filename) use ($defaultAparaturFoto): string {
+                if ($filename === null || $filename === '') {
+                    return $defaultAparaturFoto;
+                }
+                if (preg_match('#^https?://#i', $filename)) {
+                    return $filename;
+                }
+
+                return base_url('uploads/aparatur/' . ltrim($filename, '/'));
+            };
+
             if (!empty($periodeList) && ($selectedPeriode === null || !in_array($selectedPeriode, $periodeList, true))) {
                 $selectedPeriode = $periodeList[0];
             }
@@ -85,9 +97,8 @@
             <div class="flex flex-wrap justify-center gap-8 mb-16">
                 <?php if (!empty($kepala)): ?>
                     <div class="w-full sm:w-80 bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden group hover:-translate-y-1.5 transition-all duration-300">
-                        <div class="h-72 overflow-hidden bg-slate-900 relative">
-                            <?php $foto = $kepala['foto'] ?? 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop'; ?>
-                            <img src="<?= esc($foto) ?>" alt="<?= esc($kepala['nama'] ?? 'Kepala Desa') ?>" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="h-72 overflow-hidden relative <?= ($foto = $aparaturFotoUrl($kepala['foto'] ?? null)) === $defaultAparaturFoto ? 'bg-slate-100' : 'bg-slate-900' ?>">
+                            <img src="<?= esc($foto) ?>" alt="<?= esc($kepala['nama'] ?? 'Kepala Desa') ?>" class="w-full h-full <?= $foto === $defaultAparaturFoto ? 'object-contain p-16' : 'object-cover object-top group-hover:scale-105 transition-transform duration-700' ?>">
                             <div class="absolute top-4 left-4">
                                 <span class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Pimpinan Utama</span>
                             </div>
@@ -103,9 +114,8 @@
 
                 <?php if (!empty($sekretaris)): ?>
                     <div class="w-full sm:w-80 bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden group hover:-translate-y-1.5 transition-all duration-300">
-                        <div class="h-72 overflow-hidden bg-slate-900 relative">
-                            <?php $foto = $sekretaris['foto'] ?? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop'; ?>
-                            <img src="<?= esc($foto) ?>" alt="<?= esc($sekretaris['nama'] ?? 'Sekretaris Desa') ?>" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="h-72 overflow-hidden relative <?= ($foto = $aparaturFotoUrl($sekretaris['foto'] ?? null)) === $defaultAparaturFoto ? 'bg-slate-100' : 'bg-slate-900' ?>">
+                            <img src="<?= esc($foto) ?>" alt="<?= esc($sekretaris['nama'] ?? 'Sekretaris Desa') ?>" class="w-full h-full <?= $foto === $defaultAparaturFoto ? 'object-contain p-16' : 'object-cover object-top group-hover:scale-105 transition-transform duration-700' ?>">
                             <div class="absolute top-4 left-4">
                                 <span class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Sekretariat</span>
                             </div>
@@ -130,8 +140,8 @@
                         <?php foreach ($kaur_kasi as $p): ?>
                             <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden group hover:-translate-y-1 transition-all duration-300">
                                 <div class="h-60 overflow-hidden bg-slate-100">
-                                    <?php $foto = $p['foto'] ?? 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop'; ?>
-                                    <img src="<?= esc($foto) ?>" alt="<?= esc($p['nama']) ?>" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                    <?php $foto = $aparaturFotoUrl($p['foto'] ?? null); ?>
+                                    <img src="<?= esc($foto) ?>" alt="<?= esc($p['nama']) ?>" class="w-full h-full <?= $foto === $defaultAparaturFoto ? 'object-contain p-12' : 'object-cover object-top group-hover:scale-105 transition-transform duration-500' ?>">
                                 </div>
                                 <div class="p-5 text-center">
                                     <h3 class="text-base font-bold text-blue-900 mb-1"><?= esc($p['nama']) ?></h3>
@@ -152,8 +162,8 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
                         <?php foreach ($kadus as $d): ?>
                             <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-100 p-5 flex flex-col items-center text-center transition-shadow">
-                                <?php $foto = $d['foto'] ?? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop'; ?>
-                                <img src="<?= esc($foto) ?>" alt="<?= esc($d['nama']) ?>" class="w-20 h-20 rounded-full object-cover mb-3 ring-4 ring-slate-50 shadow-sm">
+                                <?php $foto = $aparaturFotoUrl($d['foto'] ?? null); ?>
+                                <img src="<?= esc($foto) ?>" alt="<?= esc($d['nama']) ?>" class="w-20 h-20 rounded-full mb-3 ring-4 ring-slate-50 shadow-sm <?= $foto === $defaultAparaturFoto ? 'object-contain bg-slate-100 p-2' : 'object-cover' ?>">
                                 <h3 class="text-sm font-bold text-blue-900 mb-0.5"><?= esc($d['nama']) ?></h3>
                                 <p class="text-xs font-semibold text-slate-500"><?= esc($d['jabatan']) ?></p>
                             </div>

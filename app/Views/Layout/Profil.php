@@ -9,7 +9,17 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 <!-- Foto Kades -->
                 <div class="lg:col-span-5 bg-slate-900 relative min-h-[380px] overflow-hidden group">
-                    <?php $kadesPhoto = $kades['foto'] ?? ($settings['foto_kades'] ?? 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop'); ?>
+                    <?php
+                        $kadesFoto = $kades['foto'] ?? ($settings['foto_kades'] ?? '');
+                        $kadesPlaceholder = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop';
+                        if ($kadesFoto === '') {
+                            $kadesPhoto = $kadesPlaceholder;
+                        } elseif (preg_match('#^https?://#i', $kadesFoto)) {
+                            $kadesPhoto = $kadesFoto;
+                        } else {
+                            $kadesPhoto = base_url('uploads/aparatur/' . ltrim($kadesFoto, '/'));
+                        }
+                    ?>
                     <img src="<?= esc($kadesPhoto) ?>" alt="Foto Kepala Desa" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent lg:hidden"></div>
                     <div class="absolute bottom-6 left-6 right-6 lg:hidden text-white">
