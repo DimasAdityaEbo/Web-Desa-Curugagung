@@ -20,12 +20,12 @@ class Statistik extends BaseController
         $statistik = $this->statistikModel->findAll();
         if (empty($statistik)) {
             $defaults = [
-                ['nama_statistik' => 'Total Penduduk', 'nilai' => 2450, 'icon' => 'fa-users'],
-                ['nama_statistik' => 'Kepala Keluarga (KK)', 'nilai' => 780, 'icon' => 'fa-home'],
-                ['nama_statistik' => 'Jumlah Dusun', 'nilai' => 4, 'icon' => 'fa-map-signs'],
-                ['nama_statistik' => 'Jumlah RW', 'nilai' => 12, 'icon' => 'fa-layer-group'],
-                ['nama_statistik' => 'Jumlah RT', 'nilai' => 36, 'icon' => 'fa-th-large'],
-                ['nama_statistik' => 'Luas Wilayah (Ha)', 'nilai' => 320, 'icon' => 'fa-chart-area'],
+                ['nama_statistik' => 'Total Penduduk', 'nilai' => 2450, 'icon' => 'fas fa-users'],
+                ['nama_statistik' => 'Kepala Keluarga (KK)', 'nilai' => 780, 'icon' => 'fas fa-home'],
+                ['nama_statistik' => 'Jumlah Dusun', 'nilai' => 4, 'icon' => 'fas fa-map-signs'],
+                ['nama_statistik' => 'Jumlah RW', 'nilai' => 12, 'icon' => 'fas fa-layer-group'],
+                ['nama_statistik' => 'Jumlah RT', 'nilai' => 36, 'icon' => 'fas fa-th-large'],
+                ['nama_statistik' => 'Luas Wilayah (Ha)', 'nilai' => 320, 'icon' => 'fas fa-chart-area'],
             ];
             foreach ($defaults as $row) {
                 $this->statistikModel->insert($row);

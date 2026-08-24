@@ -181,7 +181,7 @@
                     <?php foreach ($statistik as $index => $item): ?>
                         <?php
                             $grad = $gradients[$index % count($gradients)];
-                            $iconClass = !empty($item['icon']) ? $item['icon'] : null;
+                            $iconClass = !empty($item['icon']) ? trim($item['icon']) : null;
                             if (empty($iconClass)) {
                                 $nameLower = strtolower($item['nama_statistik']);
                                 foreach ($defaultMap as $k => $v) {
@@ -193,6 +193,8 @@
                             }
                             if (empty($iconClass)) {
                                 $iconClass = 'fas fa-chart-bar';
+                            } elseif (!preg_match('/^(fas|far|fab|fa-solid|fa-regular|fa-brands|fa)\s+/', $iconClass)) {
+                                $iconClass = 'fas ' . $iconClass;
                             }
                         ?>
                         <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-slate-100 text-center flex flex-col items-center justify-center">

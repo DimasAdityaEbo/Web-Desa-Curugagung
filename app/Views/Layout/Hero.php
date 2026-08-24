@@ -11,7 +11,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24 text-center text-white flex flex-col items-center">
         <!-- Floating Pill Badge -->
         <div class="inline-flex items-center px-4 py-2 rounded-full text-xs md:text-sm font-bold tracking-[0.2em] uppercase bg-teal-500/20 text-teal-300 border border-teal-500/30 backdrop-blur-md mb-6 shadow-lg">
-            <i class="fas fa-landmark mr-2.5 text-teal-400"></i> Website Resmi Government Desa
+            <i class="fas fa-landmark mr-2.5 text-teal-400"></i> Website Resmi Pemerintahan Desa Curugagung
         </div>
         
         <h1 class="font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-tight mb-6 max-w-4xl drop-shadow-lg">
